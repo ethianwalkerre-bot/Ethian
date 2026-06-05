@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shopify Expert Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue-deep: #0a1628;
+    --blue-mid: #0f2a5c;
+    --blue-accent: #1a56db;
+    --blue-light: #3b82f6;
+    --blue-glow: #60a5fa;
+    --blue-pale: #dbeafe;
+    --white: #ffffff;
+    --white-soft: #f0f6ff;
+    --gray-light: #e2eaf7;
+    --text-muted: #94afd4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--blue-deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(59,130,246,0.2);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--blue-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--blue-accent);
+    color: var(--white) !important;
+    padding: 9px 22px; border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--blue-light) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 60%, #0d3575 100%);
+    display: flex; align-items: center;
+    padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,86,219,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.35);
+    color: var(--blue-glow);
+    padding: 7px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.5px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--blue-light); }
+  .hero p {
+    font-size: 1.15rem; line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+    max-width: 540px; margin-bottom: 44px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--blue-accent);
+    color: var(--white);
+    padding: 15px 34px; border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: all 0.25s; box-shadow: 0 8px 30px rgba(26,86,219,0.4);
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 12px 35px rgba(59,130,246,0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 15px 34px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--blue-light); color: var(--blue-glow); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 44px; margin-top: 60px;
+    padding-top: 44px; border-top: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--white); line-height: 1;
+  }
+  .stat-num span { color: var(--blue-light); }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; letter-spacing: 0.3px; }
+
+  /* FLOATING CARDS */
+  .hero-visual {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 14px;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+  .float-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(59,130,246,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 14px; padding: 18px 22px;
+    min-width: 230px;
+    transition: transform 0.3s;
+  }
+  .float-card:hover { transform: translateX(-6px); }
+  .float-card-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .float-card-title { color: var(--white); font-weight: 600; font-size: 0.9rem; margin-bottom: 3px; }
+  .float-card-sub { color: var(--text-muted); font-size: 0.78rem; }
+
+  /* SECTION SHARED */
+  section { padding: 100px 6%; }
+  .section-label {
+    display: inline-block;
+    color: var(--blue-accent);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -1px;
+    color: var(--blue-deep); line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: #5a7499;
+    max-width: 520px; line-height: 1.7;
+  }
+
+  /* SERVICES */
+  .services { background: var(--white-soft); }
+  .services-header { text-align: center; margin-bottom: 60px; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-light);
+    border-radius: 18px; padding: 32px 28px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue-accent), var(--blue-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover { border-color: var(--blue-light); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,86,219,0.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--blue-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 20px;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--blue-deep); margin-bottom: 10px;
+  }
+  .service-card p { font-size: 0.88rem; color: #6b83a6; line-height: 1.65; }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--white); }
+  .portfolio-header { margin-bottom: 50px; }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 20px;
+  }
+  .portfolio-item {
+    border-radius: 16px; overflow: hidden;
+    position: relative; cursor: pointer;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    min-height: 240px;
+    display: flex; align-items: flex-end;
+    transition: transform 0.3s;
+  }
+  .portfolio-item:hover { transform: scale(1.02); }
+  .portfolio-item:first-child { grid-column: span 2; min-height: 300px; }
+  .portfolio-item:nth-child(4) { grid-column: span 2; }
+  .portfolio-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; opacity: 0.18;
+  }
+  .portfolio-overlay {
+    position: relative; z-index: 1;
+    padding: 24px; width: 100%;
+    background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, transparent 100%);
+  }
+  .portfolio-tag {
+    display: inline-block;
+    background: rgba(59,130,246,0.25);
+    color: var(--blue-glow);
+    padding: 4px 12px; border-radius: 50px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .portfolio-item h3 {
+    font-family: 'Syne', sans-serif;
+    color: var(--white); font-size: 1rem; font-weight: 700;
+  }
+  .portfolio-item p { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-top: 4px; }
+
+  /* PROCESS */
+  .process { background: var(--blue-deep); }
+  .process .section-title { color: var(--white); }
+  .process .section-sub { color: rgba(255,255,255,0.55); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+    margin-top: 60px;
+  }
+  .step {
+    position: relative; padding: 30px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 16px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .step:hover { border-color: var(--blue-light); background: rgba(59,130,246,0.08); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(59,130,246,0.2); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step h3 { color: var(--white); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+  .step p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.65; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--white-soft); }
+  .testimonials-header { text-align: center; margin-bottom: 56px; }
+  .testimonials-header .section-sub { margin: 0 auto; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testi-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-light);
+    border-radius: 18px; padding: 30px 26px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,86,219,0.1); border-color: var(--blue-pale); }
+  .stars { color: #f59e0b; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-card p { font-size: 0.9rem; color: #4a6080; line-height: 1.7; margin-bottom: 22px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    color: var(--white); font-weight: 700; font-size: 0.9rem;
+  }
+  .testi-name { font-weight: 600; color: var(--blue-deep); font-size: 0.9rem; }
+  .testi-role { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ABOUT */
+  .about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    border-radius: 24px; padding: 60px 40px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%);
+  }
+  .about-avatar-big {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 3px solid rgba(59,130,246,0.5);
+    margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; z-index: 1;
+  }
+  .about-visual h3 {
+    font-family: 'Syne', sans-serif;
+    color: var(--white); font-size: 1.5rem; font-weight: 800;
+    margin-bottom: 8px; position: relative; z-index: 1;
+  }
+  .about-visual p { color: var(--text-muted); font-size: 0.88rem; position: relative; z-index: 1; }
+  .about-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 24px; justify-content: center; position: relative; z-index: 1;
+  }
+  .badge {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--blue-glow);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .about-text .section-sub { margin-bottom: 32px; }
+  .skills-list { display: flex; flex-direction: column; gap: 16px; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--blue-deep); margin-bottom: 7px;
+  }
+  .skill-bar-track {
+    height: 6px; background: var(--gray-light); border-radius: 50px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; border-radius: 50px;
+    background: linear-gradient(90deg, var(--blue-accent), var(--blue-light));
+    animation: fillBar 1.5s ease forwards;
+    width: 0;
+  }
+  @keyframes fillBar { to { width: var(--w); } }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--blue-accent) 0%, var(--blue-mid) 100%);
+    text-align: center; padding: 100px 6%;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -150px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; color: var(--white);
+    letter-spacing: -1px; margin-bottom: 18px;
+    position: relative;
+  }
+  .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 44px; position: relative; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: var(--white); color: var(--blue-accent);
+    padding: 16px 38px; border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+  .btn-outline-white {
+    background: transparent; color: var(--white);
+    padding: 16px 38px; border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.5);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--blue-deep);
+    padding: 50px 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+    border-top: 1px solid rgba(59,130,246,0.15);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 800; color: var(--white);
+  }
+  .footer-logo span { color: var(--blue-light); }
+  footer p { color: var(--text-muted); font-size: 0.83rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 0.83rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blue-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-visual { display: none; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-item:first-child, .portfolio-item:nth-child(4) { grid-column: span 2; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .testi-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:first-child, .portfolio-item:nth-child(4) { grid-column: span 1; }
+    .process-steps { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shopify<span>Expert</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Shopify Certified Expert · E-Commerce Specialist</div>
+    <h1>I Build Stores<br>That <span class="accent">Sell.</span></h1>
+    <p>From stunning Shopify designs to winning products, SEO, dropshipping, and brand identity — I deliver complete e-commerce solutions that scale your business.</p>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Let's Talk →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">150<span>+</span></div>
+        <div class="stat-label">Stores Built</div>
+      </div>
+      <div>
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">5<span>★</span></div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="float-card-icon">🛍️</div>
+      <div class="float-card-title">Shopify Store Design</div>
+      <div class="float-card-sub">Custom & premium themes</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-icon">📈</div>
+      <div class="float-card-title">SEO & Conversions</div>
+      <div class="float-card-sub">Rank higher, sell more</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-icon">🎯</div>
+      <div class="float-card-title">Winning Products</div>
+      <div class="float-card-sub">Research & validation</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-icon">🎨</div>
+      <div class="float-card-title">Brand Identity</div>
+      <div class="float-card-sub">Logo, banners & more</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <span class="section-label">What I Offer</span>
+    <h2 class="section-title">Premium Services to<br>Grow Your Business</h2>
+    <p class="section-sub">Everything you need to launch, scale, and dominate your niche — all in one place.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🛍️</div>
+      <h3>Shopify Store Design</h3>
+      <p>Custom, conversion-focused Shopify stores built from scratch. Pixel-perfect designs that turn visitors into buyers.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔄</div>
+      <h3>Store Redesign</h3>
+      <p>Transform your existing store into a high-converting machine. Fresh design, better UX, improved performance.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔍</div>
+      <h3>SEO Optimization</h3>
+      <p>Rank higher on Google and drive organic traffic. Full on-page SEO, meta optimization, and speed improvements.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏆</div>
+      <h3>Winning Products</h3>
+      <p>Data-driven product research to find high-demand, low-competition items that maximize your profit margins.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📦</div>
+      <h3>Dropshipping Setup</h3>
+      <p>Complete dropshipping store setup with supplier integration, automated fulfillment, and optimized product pages.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Logo Design</h3>
+      <p>Memorable, professional logos that capture your brand essence and make a lasting first impression.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🖼️</div>
+      <h3>Banner Design</h3>
+      <p>Eye-catching banners and promotional graphics that boost click-through rates and drive conversions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💎</div>
+      <h3>Brand Identity</h3>
+      <p>Full brand packages including color palettes, typography, marketing materials, and brand guidelines.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <span class="section-label">My Work</span>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">A selection of stores, brands, and designs I've crafted for clients worldwide.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <div class="portfolio-bg">🛒</div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-tag">Store Design</span>
+        <h3>LuxeWear Fashion Store</h3>
+        <p>Full Shopify redesign · 3x conversion increase</p>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="background: linear-gradient(135deg,#0d2f6e,#1a56db);">
+      <div class="portfolio-bg">📱</div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-tag">Dropshipping</span>
+        <h3>TechGadgets Pro</h3>
+        <p>From scratch · Winning product + full setup</p>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="background: linear-gradient(135deg,#082052,#0f4c9e);">
+      <div class="portfolio-bg">🌿</div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-tag">Brand Identity</span>
+        <h3>GreenLife Wellness</h3>
+        <p>Logo · Banners · Complete brand kit</p>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="background: linear-gradient(135deg,#0a2a6e,#1e40af);">
+      <div class="portfolio-bg">💄</div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-tag">SEO + Design</span>
+        <h3>GlowUp Beauty Co.</h3>
+        <p>SEO overhaul · #1 on 12 keywords</p>
+      </div>
+    </div>
+    <div class="portfolio-item reveal" style="background: linear-gradient(135deg,#0c1f50,#163a8a);">
+      <div class="portfolio-bg">🏋️</div>
+      <div class="portfolio-overlay">
+        <span class="portfolio-tag">Store Design</span>
+        <h3>IronFit Sports</h3>
+        <p>Custom theme · Speed optimised</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="reveal" style="text-align:center; margin-bottom: 10px;">
+    <span class="section-label" style="color:var(--blue-glow)">How It Works</span>
+    <h2 class="section-title">My Simple 4-Step<br>Process</h2>
+    <p class="section-sub" style="margin:0 auto;">From your first message to a live, revenue-generating store — here's how I make it happen.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3>Discovery Call</h3>
+      <p>We discuss your goals, brand vision, budget, and timeline. I ask the right questions to understand exactly what you need.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3>Strategy & Plan</h3>
+      <p>I map out your store structure, choose the best approach, research winning products or keywords, and prepare a detailed plan.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3>Design & Build</h3>
+      <p>I design and develop your store with precision. You get regular updates and can give feedback at every stage.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h3>Launch & Support</h3>
+      <p>Your store goes live. I handle all technical checks and provide post-launch support to make sure everything runs smoothly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header reveal">
+    <span class="section-label">Client Reviews</span>
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="section-sub">Real results from real business owners who trusted me with their stores.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Absolutely transformed my store. Sales doubled within the first month after the redesign. The attention to detail was outstanding — highly recommend."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SJ</div>
+        <div>
+          <div class="testi-name">Sarah Johnson</div>
+          <div class="testi-role">Fashion Store Owner, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Set up my entire dropshipping store from scratch including product research. Started making sales in week 1. The best investment I've made in my business."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MK</div>
+        <div>
+          <div class="testi-name">Marcus Klein</div>
+          <div class="testi-role">Dropshipping Entrepreneur, DE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>"The SEO work was incredible. We went from page 5 to page 1 for our main keywords in under 2 months. Organic traffic increased by 340%."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AL</div>
+        <div>
+          <div class="testi-name">Amira Levi</div>
+          <div class="testi-role">Beauty Brand Owner, UAE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-avatar-big">👨‍💻</div>
+    <h3>Shopify Expert</h3>
+    <p>E-Commerce Designer & Strategist</p>
+    <div class="about-badges">
+      <span class="badge">Shopify Partner</span>
+      <span class="badge">150+ Stores</span>
+      <span class="badge">5★ Rated</span>
+      <span class="badge">Global Clients</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <span class="section-label">About Me</span>
+    <h2 class="section-title">I Don't Just Build<br>Stores. I Build Brands.</h2>
+    <p class="section-sub">With years of hands-on experience in Shopify design, e-commerce strategy, and digital branding, I help entrepreneurs and businesses turn their ideas into profitable online stores. I've worked with clients across the UK, US, Europe, and the Middle East — delivering results that matter.</p>
+    <div class="skills-list" style="margin-top: 36px;">
+      <div>
+        <div class="skill-bar-label"><span>Shopify Design & Development</span><span>98%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:98%"></div></div>
+      </div>
+      <div>
+        <div class="skill-bar-label"><span>SEO & Conversion Optimisation</span><span>94%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:94%"></div></div>
+      </div>
+      <div>
+        <div class="skill-bar-label"><span>Brand & Graphic Design</span><span>92%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:92%"></div></div>
+      </div>
+      <div>
+        <div class="skill-bar-label"><span>Dropshipping & Product Research</span><span>96%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:96%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to Scale<br>Your Store?</h2>
+  <p>Let's build something extraordinary together. Get in touch today and let's discuss your project.</p>
+  <div class="cta-buttons">
+    <a href="mailto:hello@shopifyexpert.com" class="btn-white">📧 Email Me</a>
+    <a href="https://wa.me/" class="btn-outline-white">💬 WhatsApp Me</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shopify<span>Expert</span></div>
+  <p>© 2025 Shopify Expert. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bars animate on scroll
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.style.getPropertyValue('--w') || getComputedStyle(entry.target).getPropertyValue('--w');
+        entry.target.style.transition = 'width 1.4s cubic-bezier(0.4,0,0.2,1)';
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => barObserver.observe(b));
+</script>
+</body>
+</html>
